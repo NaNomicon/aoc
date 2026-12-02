@@ -7,6 +7,7 @@ const first = (input: string) => {
     steps += 1;
     // chop the waypoint itself, even if it's on the correct color
     waypointsLeft = waypointsLeft.slice(1, waypointsLeft.length);
+    if (waypointsLeft == "") waypointsLeft = waypoints;
 
     while (waypointsLeft[0] != nextWp) {
       waypointsLeft = waypointsLeft.slice(1, waypointsLeft.length);
