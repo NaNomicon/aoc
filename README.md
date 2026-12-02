@@ -2,6 +2,8 @@
 
 Personal Advent of Code workspace. I solve the puzzles by hand; AI helps organize notes and draft the writeups in each day's README.
 
+Years: [2024](./2024/README.md) · [2026](./2026/README.md)
+
 ## Layout
 
 ```
