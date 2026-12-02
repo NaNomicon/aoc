@@ -49,6 +49,10 @@ export { first, expectedFirstSolution, second, expectedSecondSolution };
 );
 writeFileSync(join(dayDir, 'input.txt'), '');
 writeFileSync(join(dayDir, 'example-1.txt'), '');
+mkdirSync(join(dayDir, 'examples', 'part1'), { recursive: true });
+mkdirSync(join(dayDir, 'examples', 'part2'), { recursive: true });
+writeFileSync(join(dayDir, 'examples', 'part1', '.gitkeep'), '');
+writeFileSync(join(dayDir, 'examples', 'part2', '.gitkeep'), '');
 writeFileSync(join(dayDir, 'example-2.txt'), '');
 writeFileSync(
   join(dayDir, 'README.md'),

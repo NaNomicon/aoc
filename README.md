@@ -13,8 +13,13 @@ Years: [2024](./2024/README.md) · [2026](./2026/README.md)
     README.md        # writeup, answers, run notes
     solution.ts      # primary solution, both parts
     input.txt        # puzzle input
-    example-1.txt    # example input for part 1
-    example-2.txt    # example input for part 2
+    example-1.txt    # fallback example for part 1
+    example-2.txt    # fallback example for part 2
+    examples/
+      part1/
+        01.in        # example input
+        01.expected  # expected answer
+      part2/
 ```
 
 Additional solution files may live beside `solution.ts`, for example `solution-legacy.ts` for an earlier attempt. The runner and tests only use `solution.ts`.
@@ -29,6 +34,8 @@ Additional solution files may live beside `solution.ts`, for example `solution-l
 
 A part marked `unsolved` in a day's README is not asserted by the example tests.
 
+To test several examples for a part, add `.in`/`.expected` pairs under `examples/partN/`. A non-empty directory replaces the fallback `example-N.txt` for that part.
+
 ## Commands
 
 ```sh
@@ -39,7 +46,7 @@ bun test                  # run every day's examples
 bun run new-day 2025 1
 ```
 
-`solution.ts` exports `first`, `second`, `expectedFirstSolution`, and `expectedSecondSolution`. Tests run `first` on `example-1.txt` and `second` on `example-2.txt`; the runner feeds `input.txt`.
+`solution.ts` exports `first`, `second`, `expectedFirstSolution`, and `expectedSecondSolution`. Tests use `examples/partN/*.in` with matching `.expected` files when present, otherwise `example-N.txt` plus the expected constant. The runner feeds `input.txt`.
 
 ## Provenance
 
