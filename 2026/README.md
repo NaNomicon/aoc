@@ -4,4 +4,4 @@
 
 | Day | Puzzle | Part 1 | Part 2 | Time |
 | --- | --- | --- | --- | --- |
-| [01](./day01/README.md) | Dusty Shed | `59343240` | | 23m20s (part 1) |
+| [01](./day01/README.md) | Dusty Shed | `59343240` | `305154080` | 23m20s + 4m53s |
