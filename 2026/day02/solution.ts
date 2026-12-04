@@ -1,30 +1,68 @@
+const WAYPOINTS = "roygbv";
+
+const walkWaypoints = (curWaypoints: string, color: string) => {
+  let stepsTaken = 1;
+
+  // chop the waypoint itself, even if it's on the correct color
+  curWaypoints = curWaypoints.slice(1);
+  if (curWaypoints == "") curWaypoints = WAYPOINTS;
+
+  while (curWaypoints[0] != color) {
+    curWaypoints = curWaypoints.slice(1);
+    stepsTaken += 1;
+
+    if (curWaypoints == "") curWaypoints = WAYPOINTS;
+  }
+
+  return {stepsTaken, curWaypoints};
+}
+
 const first = (input: string) => {
-  const [waypoints, program] = input.split("\n").filter(s => s != "");
-  // console.log(waypoints, program)
-  let waypointsLeft = waypoints;
+  const [program] = input.split("\n").filter(s => s != "");
+  let waypointsLeft = WAYPOINTS;
   let steps = 0;
+
   program.split("").forEach((nextWp) => {
-    steps += 1;
-    // chop the waypoint itself, even if it's on the correct color
-    waypointsLeft = waypointsLeft.slice(1, waypointsLeft.length);
-    if (waypointsLeft == "") waypointsLeft = waypoints;
+    const {stepsTaken, curWaypoints} =  walkWaypoints(waypointsLeft, nextWp);
 
-    while (waypointsLeft[0] != nextWp) {
-      waypointsLeft = waypointsLeft.slice(1, waypointsLeft.length);
-      steps += 1;
-
-      if (waypointsLeft == "") waypointsLeft = waypoints;
-    }
-    // console.log({nextWp, waypoints, waypointsLeft}, waypoints.length - waypointsLeft.length)
+    waypointsLeft = curWaypoints
+    steps += stepsTaken
   })
 
-  return steps;
+  return steps
 };
 
 const expectedFirstSolution = 0;
 
+
 const second = (input: string) => {
-  return 0;
+  const [program] = input.split("\n").filter(s => s != "");
+
+  let waypointsLeft = WAYPOINTS;
+  let steps = 0;
+  let curProgram = program;
+
+  while (curProgram != ""){
+    const stepsNeeded : Map<string, number> = new Map();
+    for (const wp of curProgram){
+      const {stepsTaken, curWaypoints} =  walkWaypoints(waypointsLeft, wp);
+      stepsNeeded.set(wp, stepsTaken)
+    }
+
+    const sorted = [...new Map([...stepsNeeded.entries()].sort((a, b) => {
+      return b[1] - a[1];
+    }))];
+
+    const wpTaken = sorted[0][0];
+    curProgram = curProgram.slice(0, curProgram.indexOf(wpTaken)) + curProgram.slice(curProgram.indexOf(wpTaken) + 1)
+
+    const {stepsTaken, curWaypoints} =  walkWaypoints(waypointsLeft, wpTaken);
+
+    waypointsLeft = curWaypoints
+    steps += stepsTaken
+  }
+  return steps;
+
 };
 
 const expectedSecondSolution = 0;
