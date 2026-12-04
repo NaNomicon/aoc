@@ -25,6 +25,8 @@ Part 2 was correct too. Day 1 being easy is understandable; I ended up just copy
 - For the side-effect-only `reduce`, use `forEach` or `for...of`; reduce is for producing an accumulated value.
 - Tie handling is consciously skipped: AoC states tie-breaking when it matters, so the code relies on the input.
 
+For contrast, `clanker.ts` holds an LLM-written version of the same logic; it is reference only, not the solution.
+
 ## Answers
 
 | Part | Answer |
