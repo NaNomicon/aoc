@@ -3,7 +3,7 @@
 [Puzzle](https://adventofcode.com/2026/day/2) · 2026-12-02 · part 1 30m16s · part 2 50m30s
 
 ## Writeup
-Tripping up with example 2 where program matches the waypoints' first waypoints exactly, I counted 5, example says 11. I'm confused. So it NEEDS to move even if it's already on the correct color. got it
+I tripped up on example 2: when the program matched the waypoints exactly, I counted 5 but the example says 11. It needs to move even when it is already on the correct color. Got it.
 
 ### Attempt 1 (25m12s, captured 2026-12-02)
 

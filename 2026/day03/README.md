@@ -4,9 +4,9 @@
 
 ## Writeup
 
-Very naive: evaliate every tree as a left upper corner, then check the other three corners for each possible side length. No dedupe needed because each square is visited only from its top-left corner.
+Very naive: evaluate every tree as a top-left corner, then check the other three corners for each possible side length. No dedupe is needed because each square is visited only from its top-left corner.
 
-Part 2 lets the square rotate. The same walk is reused with a rotation offset: the four corners become `(row, col + r)`, `(row + r, col + side)`, `(row + side - r, col)`, `(row + side, col + side - r)`, and every rotation from `0` to `maxSide - 2` is summed. Again very naive, with a little bit brute force and trials and errors.
+Part 2 lets the square rotate. The same walk is reused with a rotation offset: the four corners become `(row, col + r)`, `(row + r, col + side)`, `(row + side - r, col)`, `(row + side, col + side - r)`, and every rotation from `0` to `maxSide - 2` is summed. Again very naive, with a fair bit of brute force and trial and error.
 
 ## Answers
 

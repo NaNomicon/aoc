@@ -15,7 +15,11 @@ Part 2 was correct too. Day 1 being easy is understandable; I ended up just copy
 
 ## Review notes
 
-`b[1] > a[1]`: why did it work? Just watched prime solving d1 on stream and got a little confused when I saw him useing `-` instead of `>` too. I know I used it wrong, just want to know what's the correct usage is and why my code still work, is it because ts converts them to 0 and 1, and they accidentally match the predicate and logic? reduce with side effect: I remember a reduce-like method but didnt remmeber what it is. fisrt and second duplicate: yep, im lazy. [...sorted.entries()] spread three times: i know i know, lazy. let never reassigned: yeah I came back to coding "by hand" after a long time. No tie handling: I believe aoc wont give us input that needs tie handling, if they do, they've already mentioned it in the problem. lots of lazy approach is because i know the early days are easy, and aoc is meant to be solvable in different ways, not like they're trying to trick users.
+`b[1] > a[1]`: why did it work? I had just watched prime solve day 1 on stream and got confused when I saw him use `-` instead of `>`. I know I used it wrong; I wanted to know the correct usage, and why my code still worked. Is it because TypeScript converts the comparison to 0 and 1, and it accidentally matches the predicate and the logic?
+
+The other points I flagged: side-effect `reduce` (I remembered there is a reduce-like method but not what it is), duplicated `first` and `second` (yes, I'm lazy), `[...sorted.entries()]` spread three times (I know, lazy), and `let` bindings never reassigned (I came back to coding by hand after a long time).
+
+No tie handling: I believe AoC will not give input that needs it, and if they do, they mention it in the problem. Much of the lazy approach is because the early days are easy, and AoC is meant to be solvable in different ways rather than to trick people.
 
 ### Review answers
 
