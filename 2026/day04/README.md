@@ -5,6 +5,8 @@
 ## Writeup
 Just took a peek at day 4. It has more words than the first three days, so I'm hesitating to get started on it.
 
+For problems like this I like to try the naive brute-force solution first, using some kind of recursive function. I'll implement it later.
+
 ## Answers
 
 | Part | Answer |
