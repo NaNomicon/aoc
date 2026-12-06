@@ -1,17 +1,19 @@
 # Day 03 — Foggy Forest
 
-[Puzzle](https://adventofcode.com/2026/day/3) · 2026-12-06 · part 1 24m30s
+[Puzzle](https://adventofcode.com/2026/day/3) · 2026-12-06 · part 1 24m30s · part 2 35m24s
 
 ## Writeup
 
 Very naive: evaliate every tree as a left upper corner, then check the other three corners for each possible side length. No dedupe needed because each square is visited only from its top-left corner.
+
+Part 2 lets the square rotate. The same walk is reused with a rotation offset: the four corners become `(row, col + r)`, `(row + r, col + side)`, `(row + side - r, col)`, `(row + side, col + side - r)`, and every rotation from `0` to `maxSide - 2` is summed. Again very naive, with a little bit brute force and trials and errors.
 
 ## Answers
 
 | Part | Answer |
 | --- | --- |
 | 1 | `281` |
-| 2 | |
+| 2 | `944` |
 
 ## Run
 
