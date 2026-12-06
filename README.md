@@ -61,4 +61,8 @@ The 2024 day scaffolding came from the MIT-licensed [Advent of Code TypeScript T
 
 ## Input note
 
-Advent of Code asks participants not to publish puzzle inputs. The earlier repositories were public and already contained these inputs. If this repository becomes public, consider keeping it private or removing `input.txt` files.
+Advent of Code's FAQ asks participants not to include puzzle inputs in posted repositories: "Advent of Code is free to use, not free to copy. If you're posting a code repository somewhere, please don't include parts of Advent of Code like the puzzle text or your inputs." Solutions are unaffected — the same FAQ states AoC does not claim ownership of solution implementations.
+
+So `input.txt` and `input-legacy.txt` are gitignored and not tracked. Keep them locally; every day directory expects one. Older commits still contain inputs that were committed before this rule was adopted.
+
+Example inputs under `examples/partN/*.in` are short excerpts kept only so `bun test` can verify solutions.
